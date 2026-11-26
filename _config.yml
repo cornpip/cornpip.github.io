@@ -16,7 +16,13 @@ timezone: Asia/Seoul
 
 title: cornpip # the main title
 
-tagline: have a good day # it will display as the subtitle
+tagline: 인생을 가볍게 받아들여라 # it will display as the subtitle
+
+# Per-language tagline, applied by _plugins/tagline-i18n-hook.rb.
+# A language missing here falls back to `tagline` above.
+tagline_i18n:
+  ko-KR: 인생을 가볍게 받아들여라
+  en: Take life lightly
 
 description: >- # used by seo meta and the atom feed
   The dev blog of cornpip — notes and projects on software, AI, computer vision, optics, mobile, and more.
