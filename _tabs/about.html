@@ -1,0 +1,117 @@
+---
+layout: page
+icon: fas fa-info-circle
+order: 4
+---
+{%- comment %}
+  About tab, rendered inside the blog layout.
+  Content lives in _data/about.yml, keyed by language; Polyglot builds this
+  one file for every language and site.active_lang picks the text.
+{% endcomment -%}
+{%- assign about = site.data.about -%}
+{%- assign t = about.text[site.active_lang] | default: about.text[site.default_lang] -%}
+
+<style>
+  .about-intro { display: flex; gap: 1.5rem; align-items: center; margin-bottom: 1.5rem; }
+  .about-intro .about-photo { flex: 0 0 9rem; }
+  .about-intro .about-photo a.img-link { margin: 0; }
+  .about-intro .about-photo img { width: 9rem; height: 9rem; object-fit: cover; border-radius: 50%; }
+  .about-intro .about-name { font-size: 1.5rem; font-weight: 600; color: var(--heading-color); margin: 0; }
+  .about-intro .about-role { color: var(--text-muted-color); font-size: 0.9rem; margin: 0.15rem 0 0.75rem; }
+  .about-intro .about-headline { margin: 0; }
+
+  /* Year groups collapse natively; only the first (latest) year starts open. */
+  .about-year { border-bottom: 1px solid var(--main-border-color); }
+  .about-year[open] { padding-bottom: 1.25rem; }
+  .about-year summary { cursor: pointer; padding: 0.8rem 0; font-size: 1.25rem; font-weight: 600; color: var(--heading-color); }
+  .about-year summary:hover { color: var(--link-color); }
+  .about-year .about-year-count { margin-left: 0.5rem; font-size: 0.9rem; font-weight: 400; color: var(--text-muted-color); }
+  .about-year .about-project:first-of-type { margin-top: 0.25rem; }
+  .about-project { border: 1px solid var(--main-border-color); border-radius: 0.6rem; background: var(--card-bg); padding: 1.1rem 1.25rem; margin-top: 1rem; }
+  .about-project h4 { margin: 0; font-size: 1.1rem; }
+  .about-project .about-meta { color: var(--text-muted-color); font-size: 0.85rem; margin: 0.2rem 0 0.6rem; }
+  .about-project .about-meta span + span::before,
+  .about-project .about-meta span + a::before { content: "·"; margin: 0 0.4rem; color: var(--text-muted-color); display: inline-block; }
+  .about-project p { margin: 0 0 0.5rem; }
+  .about-project ul { margin-bottom: 0; padding-left: 1.2rem; }
+  .about-project li { margin-bottom: 0.2rem; }
+
+  .about-gallery { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.9rem; }
+  .about-gallery a.img-link { margin: 0; height: 11rem; border-radius: 0.4rem; overflow: hidden; display: block; }
+  .about-gallery img { height: 100%; width: auto; max-width: 100%; object-fit: cover; border-radius: 0.4rem; }
+
+  .about-contact { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .about-contact a { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.9rem; border: 1px solid var(--main-border-color); border-radius: 2rem; background: var(--card-bg); }
+  .about-contact a:hover { text-decoration: none; }
+
+  @media (max-width: 576px) {
+    .about-intro { flex-direction: column; align-items: flex-start; }
+    .about-gallery a.img-link { height: 8rem; }
+  }
+</style>
+
+<div class="about-intro">
+  <div class="about-photo">
+    <img src="{{ about.photo }}" alt="{{ t.name }}">
+  </div>
+  <div>
+    <p class="about-name">{{ t.name }}</p>
+    <p class="about-role">{{ t.role }}</p>
+    <p class="about-headline">{{ t.headline }}</p>
+  </div>
+</div>
+
+<p>{{ t.lead }}</p>
+{% for paragraph in t.description %}
+<p>{{ paragraph }}</p>
+{% endfor %}
+
+<ul>
+  {% for item in t.items %}
+  <li><strong>{{ item.label }}:</strong> {{ item.value }}</li>
+  {% endfor %}
+</ul>
+
+<h2 id="projects">{{ t.projects_heading }}</h2>
+
+{% assign current_year = nil %}
+{% for project in about.projects %}
+  {% assign p = project[site.active_lang] | default: project[site.default_lang] %}
+  {% if project.year != current_year %}
+    {% unless forloop.first %}</details>{% endunless %}
+    {% assign current_year = project.year %}
+    {% assign year_count = about.projects | where: "year", project.year | size %}
+<details class="about-year" id="projects-{{ project.year }}"{% if forloop.first %} open{% endif %}>
+  <summary>{{ project.year }}<span class="about-year-count">({{ year_count }})</span></summary>
+  {% endif %}
+<div class="about-project">
+  <h4>{{ p.title }}</h4>
+  <div class="about-meta">
+    {%- if project.period %}<span>{{ project.period }}</span>{% endif -%}
+    {%- if project.team %}<span>{{ project.team }}</span>{% endif -%}
+    {%- if project.link %}<a href="{{ project.link }}" target="_blank" rel="noopener noreferrer">{{ project.link_label }}</a>{% endif -%}
+  </div>
+  <p>{{ p.description }}</p>
+  <ul>
+    {% for bullet in p.bullets %}
+    <li>{{ bullet }}</li>
+    {% endfor %}
+  </ul>
+  {% if project.media %}
+  <div class="about-gallery">
+    {% for media in project.media %}
+    <img src="{{ about.media_base | append: media | uri_escape }}" alt="{{ p.title }} — {{ t.image_alt }} {{ forloop.index }}" loading="lazy">
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endfor %}
+{% if about.projects.size > 0 %}</details>{% endif %}
+
+<h2 id="contact">{{ t.contact_heading }}</h2>
+<p>{{ t.contact }}</p>
+<div class="about-contact">
+  {% for link in about.links %}
+  <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer"><i class="{{ link.icon }}"></i>{{ link.label }}</a>
+  {% endfor %}
+</div>

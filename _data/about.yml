@@ -1,0 +1,300 @@
+# Content for the About tab (_tabs/about.html).
+# Text is keyed by language code (site.active_lang): "ko-KR" / "en".
+# Images live in assets/img/about/; media paths below are relative to media_base.
+
+photo: /assets/img/about/profile.webp
+media_base: /assets/img/about/
+
+links:
+  - label: GitHub
+    icon: fab fa-github
+    url: https://github.com/cornpip
+  - label: LinkedIn
+    icon: fab fa-linkedin
+    url: https://www.linkedin.com/in/seonhyo-choi-62a48a263
+
+text:
+  ko-KR:
+    name: 최선효
+    role: Software Engineer | Flutter, Computer Vision, On-device AI
+    headline: 기술과 비즈니스를 함께 보는 엔지니어입니다.
+    lead: 사람들에게 분명한 가치를 전하는 것을 만들 때 가장 큰 동기를 얻습니다.
+    description:
+      - 현재 헬스케어 도메인에서 컴퓨터 비전 기반 Flutter 애플리케이션을 만들고 있으며, 스택이 바뀌어도 통하는 제품 노하우를 쌓고 있습니다.
+      - AI 에이전트를 적극적으로 활용하고 있고, 생산성이 커질수록 드러나는 병목을 어떻게 풀지 탐구하고 있습니다.
+    items:
+      - label: 강점
+        value: Flutter, 광학 기기 연동, 이미지 처리, AI 파이프라인 설계, 프레임워크 내부 구조 분석
+      - label: 일하는 방식
+        value: 오너십, 문화 기여, 데이터와 시각화에 기반한 논의, 반복 작업의 모듈화, 소스 코드 파고들기
+    projects_heading: 프로젝트
+    contact_heading: 연락처
+    contact: 제 작업이 궁금하거나 재미있는 협업·대화를 원하신다면 아래 채널로 편하게 연락 주세요.
+    image_alt: 프로젝트 이미지
+  en:
+    name: Seonhyo Choi
+    role: Software Engineer | Flutter, Computer Vision, On-device AI
+    headline: An engineer working across technology and business.
+    lead: I am most motivated when building things that deliver clear value to people.
+    description:
+      - Currently building Flutter applications powered by computer vision in the healthcare domain, with product know-how that transfers across stacks.
+      - Actively working with AI agents, and exploring how to clear the bottlenecks that surface as productivity scales.
+    items:
+      - label: Strengths
+        value: Flutter, optical device integration, image processing, AI pipeline design, framework internals
+      - label: Work Style
+        value: Ownership, culture contribution, data- and visualization-based discussion, modularizing repetitive work, digging into source code
+    projects_heading: Projects
+    contact_heading: Contact
+    contact: Curious about my work, or looking for a fun collaboration or conversation? Feel free to reach out through any of the channels below.
+    image_alt: Project image
+
+# Listed in display order; consecutive entries with the same year share a heading.
+projects:
+  - year: 2026
+    period: "2025 -"
+    team: HealthCloud Co.,Ltd.
+    media: [capillaries/1.webp]
+    ko-KR:
+      title: 손톱 주름 모세혈관 분석
+      description: 손톱 주름 모세혈관 분석 앱을 개발했습니다. 광학 기기 연동부터 이미지 획득, 전처리, AI 추론까지 모바일 온디바이스 전체 흐름을 구현했습니다.
+      bullets:
+        - USB와 Wi-Fi 양쪽으로 광학 기기를 연동하고 MJPEG 프리뷰와 촬영을 지원
+        - 촬영 이미지의 전처리 및 AI 추론 파이프라인 구현
+        - YOLO, PyTorch 기반 모델을 TFLite로 변환하고 백본·하이퍼파라미터·양자화 수준을 조정해 품질 저하를 완화
+    en:
+      title: Nailfold Capillary Analysis
+      description: Developed a nailfold capillary analysis app, implementing the full mobile on-device flow from optical device integration to image acquisition, preprocessing, and AI inference.
+      bullets:
+        - Integrated optical devices over both USB and Wi-Fi, supporting MJPEG preview and capture
+        - Implemented preprocessing and AI inference pipeline for captured images
+        - Converted YOLO and PyTorch-based models to TFLite and mitigated quality loss by adjusting the backbone, hyperparameters, and quantization level
+
+  - year: 2026
+    period: "2025 -"
+    team: HealthCloud Co.,Ltd.
+    media: [bellus/1.webp, bellus/2.webp, bellus/3.webp]
+    ko-KR:
+      title: 피부·두피 분석
+      description: 피부·두피 분석 앱을 개발했습니다. 광학 기기 연동부터 이미지 획득, 전처리, AI 추론까지 모바일 온디바이스 전체 흐름을 구현했습니다.
+      bullets:
+        - 피부 분석용 분류·세그멘테이션 모델 설계 및 학습
+        - 촬영 이미지의 전처리 및 AI 추론 파이프라인 구현
+        - YOLO, PyTorch 기반 모델을 TFLite로 변환하고 백본·하이퍼파라미터·양자화 수준을 조정해 품질 저하를 완화
+    en:
+      title: Skin and Scalp Analysis
+      description: Developed a skin and scalp analysis app, implementing the full mobile on-device flow from optical device integration to image acquisition, preprocessing, and AI inference.
+      bullets:
+        - Designed and trained classification and segmentation models for skin analysis
+        - Implemented preprocessing and AI inference pipeline for captured images
+        - Converted YOLO and PyTorch-based models to TFLite and mitigated quality loss by adjusting the backbone, hyperparameters, and quantization level
+
+  - year: 2026
+    period: "2026 -"
+    link: https://pub.dev/packages/flutter_ffi_uvc
+    link_label: pub.dev
+    media: [flutter-ffi-uvc/1.webp]
+    ko-KR:
+      title: Flutter UVC 카메라 플러그인 (flutter_ffi_uvc)
+      description: libuvc 바인딩으로 Android에서 UVC 카메라에 접근할 수 있게 하며, 라이브 프리뷰·프레임 캡처·카메라 제어를 지원합니다.
+      bullets:
+        - Android USB Host API, libusb, libuvc 세 계층을 이어 기기 탐색, USB 통신, UVC 프로토콜을 처리
+        - 포커스·팬·틸트·노출 등 카메라 파라미터 제어와 FPS·드롭 프레임 스트림 진단 지원
+    en:
+      title: Flutter UVC Camera Plugin (flutter_ffi_uvc)
+      description: Enables UVC camera access on Android via libuvc bindings, supporting live preview, frame capture, and camera control.
+      bullets:
+        - Bridged Android USB Host API, libusb, and libuvc across three layers to handle device discovery, USB communication, and UVC protocol
+        - Supported camera parameter control including focus, pan, tilt, and exposure, with stream diagnostics for FPS and dropped frames
+
+  - year: 2026
+    period: "2025 -"
+    link: https://pub.dev/packages/mediapipe_face_mesh
+    link_label: pub.dev
+    media: [mediapipe-face-mesh/1.webp]
+    ko-KR:
+      title: Flutter 얼굴 랜드마크 플러그인 (mediapipe_face_mesh)
+      description: MediaPipe Face Mesh 모델로 얼굴 랜드마크를 온디바이스에서 추출합니다.
+      bullets:
+        - MediaPipe 얼굴 모델(Face Mesh, Iris, Detection — short-range, full-range dense, full-range sparse)을 번들로 제공
+        - 외부 TFLite 패키지 의존 없이 TFLite C API 바이너리를 직접 링크해 C 레이어에서 모델 추론
+        - 검출과 메시 추론을 묶은 API를 제공하고, 실시간 처리를 위한 스트림을 지원
+    en:
+      title: Flutter Face Landmark Plugin (mediapipe_face_mesh)
+      description: Extracts facial landmarks on-device using the MediaPipe Face Mesh model.
+      bullets:
+        - Bundles MediaPipe face models — Face Mesh, Iris, and Detection (short-range, full-range dense, and full-range sparse)
+        - Links TFLite C API binaries directly for model inference in the C layer, with no dependency on external TFLite packages
+        - Provides a combined detection and mesh inference API, with stream support for real-time processing
+
+  - year: 2025
+    team: HealthCloud Co.,Ltd.
+    media: [pod/1.webp, pod/2.webp]
+    ko-KR:
+      title: RF/EMS 뷰티 디바이스용 피부 분석
+      description: RF·EMS 뷰티 디바이스와 연동되는 피부 분석 앱을 개발했습니다. 얼굴 부위 추출과 피부 상태 분석을 위한 온디바이스 AI 모델을 구현했습니다.
+      bullets:
+        - BLE로 RF/EMS 뷰티 디바이스와 연결·통신하고 앱 내 기기 사용 흐름을 구현
+        - 얼굴 랜드마크에서 이마·눈가·볼·입술 영역을 추출하고 부위별 분석 파이프라인 구축
+        - 부위별 전처리와 AI 추론을 결합해 주름·수분 분석 제공
+    en:
+      title: Skin Analysis for RF/EMS Beauty Devices
+      description: Developed a skin analysis app connected to RF and EMS beauty devices, implementing on-device AI models for facial-region extraction and skin condition analysis.
+      bullets:
+        - Integrated BLE to connect and communicate with RF/EMS beauty devices, driving the in-app device usage flow
+        - Extracted forehead, eye, cheek, and lip regions from facial landmarks and built a per-area analysis pipeline
+        - Provided wrinkle and hydration analysis by combining per-area preprocessing with AI inference
+
+  - year: 2025
+    link: https://github.com/cornpip/mediapipe_landmark_viewer
+    link_label: GitHub
+    media: [landmark-viewer/1.webp, landmark-viewer/2.webp]
+    ko-KR:
+      title: Mediapipe Landmark 3D Viewer
+      description: 랜드마크 포인트를 직관적으로 확인할 수 있는 3D 인터랙티브 시각화 뷰어를 개발했습니다.
+      bullets:
+        - 랜드마크 ID로 위치를 찾고, 위치로 ID를 확인할 수 있게 구현
+        - Face Mesh 작업 시 랜드마크 구조를 직관적으로 확인하는 보조 도구로 활용
+    en:
+      title: Mediapipe Landmark 3D Viewer
+      description: Developed a 3D interactive visualization viewer for inspecting landmark points intuitively.
+      bullets:
+        - Made it possible to find positions by landmark ID and identify IDs by position
+        - Used it as a support tool for intuitively inspecting landmark structures when working with Face Mesh
+
+  - year: 2024
+    link: https://github.com/cornpip/TokenMeter
+    link_label: GitHub
+    media: [tokenmeter/1.webp, tokenmeter/2.webp]
+    ko-KR:
+      title: 셀프 호스팅 OpenAI 채팅 클라이언트
+      description: OpenAI API를 로컬에서 ChatGPT와 비슷한 흐름으로 쓸 수 있는 Docker 기반 시스템을 구현했습니다.
+      bullets:
+        - 대화 기록을 로컬에 저장하고 기록별 토큰 사용량을 표시
+        - 링크된 웹페이지를 크롤링해 BART 기반 요약을 대화에 반영
+        - SAM 세그멘테이션과 OpenAI Inpainting API를 결합한 이미지 편집 기능
+    en:
+      title: Self-Hosted OpenAI Chat Client
+      description: Implemented a Docker-based system that lets users work with the OpenAI API locally in a ChatGPT-like flow.
+      bullets:
+        - Stored conversation histories locally and exposed token usage for each history
+        - Crawled linked webpages and reflected BART-based summaries into chats
+        - Features image editing through SAM segmentation combined with the OpenAI Inpainting API
+
+  - year: 2024
+    team: HealthCloud Co.,Ltd.
+    media: [face-attendance/1.webp, face-attendance/2.webp]
+    ko-KR:
+      title: 얼굴 인식 출결
+      description: 스마트폰 기반 얼굴 인식 출결 서비스를 개발했습니다.
+      bullets:
+        - ML Kit 기반 얼굴 ROI 검출로 스마트폰 얼굴 인식 파이프라인 구축
+        - MobileFaceNet 임베딩을 추출해 서버로 전송하고, DB에 저장된 벡터와 비교해 사용자를 식별
+    en:
+      title: Face Recognition Attendance
+      description: Developed a smartphone-based face recognition attendance service.
+      bullets:
+        - Built a smartphone face-recognition pipeline with ML Kit-based face ROI detection
+        - Extracted MobileFaceNet embeddings, sent them to the server, and identified users by comparing them with vectors stored in the database
+
+  - year: 2024
+    team: HealthCloud Co.,Ltd.
+    media: [pothole/1.webp, pothole/2.webp]
+    ko-KR:
+      title: 포트홀 관리 솔루션
+      description: 차량이 수집한 포트홀 데이터를 서버에서 처리하고, 행정구역 단위로 시각화하는 대시보드를 구축했습니다.
+      bullets:
+        - 저장부터 시각화까지의 흐름을 지원하는 포트홀 데이터 처리 서버 개발
+        - 줌 레벨에 따라 행정구역 단위로 집계하는 GIS 기반 대시보드로 운영 가시성 개선
+    en:
+      title: Pothole Management Solution
+      description: Processed pothole data collected by vehicles on the server and built a dashboard to visualize it by administrative area.
+      bullets:
+        - Developed a pothole data-processing server to support the flow from storage to visualization
+        - Improved operational visibility with a GIS-based dashboard that aggregated data by administrative area based on zoom level
+
+  - year: 2024
+    team: Keyworks Co.,Ltd.
+    media: [seaweed-inspection/1.webp, seaweed-inspection/2.webp]
+    ko-KR:
+      title: 김 이물 검사
+      description: 김 검사용 이물 검출 모델 학습을 위한 데이터셋 구성과 검증 전략을 설계했습니다.
+      bullets:
+        - 불량 분포와 조명 조건을 고려해 데이터셋 설계
+        - 전처리 방식별로 학습·검증·테스트 수행
+    en:
+      title: Seaweed Foreign-Material Inspection
+      description: Designed dataset composition and validation strategy for training a foreign-material detection model for seaweed inspection.
+      bullets:
+        - Designed datasets around defect distribution and lighting conditions
+        - Ran training, validation, and testing across preprocessing variants
+
+  - year: 2023
+    team: HealthCloud Co.,Ltd.
+    media: [pet-image-generation/1.webp, pet-image-generation/2.webp, pet-image-generation/3.webp]
+    ko-KR:
+      title: 반려동물 이미지 생성
+      description: 일러스트레이터의 작업 부담을 줄이기 위해 Stable Diffusion 기반 반려동물 이미지 생성 워크플로를 개발하고 서비스로 제공했습니다.
+      bullets:
+        - Spring 서버로 ComfyUI 워크플로를 중계하고 다중 클라이언트 처리와 스케줄링 구현
+        - LoRA 학습으로 작가별 화풍 재현
+    en:
+      title: Pet Image Generation
+      description: Developed a Stable Diffusion-based pet image generation workflow to reduce illustrators' workload, and delivered it as a service.
+      bullets:
+        - Relayed ComfyUI workflows through a Spring server and implemented multi-client handling and scheduling
+        - Reproduced artist-specific style through LoRA training
+
+  - year: 2022
+    team: Capstone
+    link: https://github.com/cornpip/Action-Recognition
+    link_label: GitHub
+    media: [driver-assault-detection/1.webp, driver-assault-detection/2.webp]
+    ko-KR:
+      title: 운전자 폭행 감지
+      description: 차량 내 세 가지 상황(정상, 폭행, 결제)의 데이터셋을 구축하고 MMAction2로 PoseC3D 모델을 학습·서빙했습니다.
+      bullets:
+        - MMAction2에서 Faster R-CNN, HRNet, PoseC3D를 순차 연결한 추론 파이프라인 구현
+        - Raspberry Pi에서 소켓으로 연속 프레임을 받아 서버 측 이미지 큐로 고정 윈도우 추론 처리
+        - ICT 학부생 논문 경진대회 장려상 수상
+    en:
+      title: Driver Assault Detection
+      description: Built a dataset for three in-vehicle scenarios, Normal, Assault, and Payment, and used MMAction2 to train and serve a PoseC3D model.
+      bullets:
+        - Implemented an inference pipeline in MMAction2 with Faster R-CNN, HRNet, and PoseC3D in sequence
+        - Received continuous frames from Raspberry Pi over sockets and managed a server-side image queue for fixed-window inference processing
+        - Received an encouragement award at the ICT Undergraduate Paper Competition
+
+  - year: 2022
+    team: NextLab Co.,Ltd.
+    media: [btv-navigation/1.webp, btv-navigation/2.webp]
+    ko-KR:
+      title: Btv UI 탐색 알고리즘 개선
+      description: 분류 모델로 탐색 알고리즘을 개선하고, UI 탐색 경로를 시각화해 오탐을 분석했습니다.
+      bullets:
+        - ResNet 분류 모델을 학습해 UI 탐색 알고리즘에 적용
+        - 탐색 흐름의 노드 간 데이터를 정의하고 React와 D3.js로 경로를 시각화해 오탐 분석
+        - CAM(Class Activation Map)으로 분류 근거를 확인하고 오분류를 분석해 모델 개선
+    en:
+      title: Btv UI Navigation Algorithm Enhancement
+      description: Improved the navigation algorithm with a classification model and visualized UI navigation paths to analyze false positives.
+      bullets:
+        - Trained a ResNet classification model and applied it to the UI navigation algorithm
+        - Defined node-to-node data in the navigation flow and visualized paths with React and D3.js to analyze false positives
+        - Used Class Activation Map (CAM) to inspect classification evidence, analyze misclassifications, and improve the model
+
+  - year: 2021
+    team: Challenge
+    media: [ar-route-guide/1.webp, ar-route-guide/2.webp]
+    ko-KR:
+      title: AR 주행 경로 안내
+      description: 복잡하거나 불분명한 도로 환경에서 AR 차선 안내를 제공합니다.
+      bullets:
+        - Android에 Mapbox Vision SDK 연동
+        - 신호등 검출 및 이미지 처리 R&D
+    en:
+      title: AR Driving Route Guide
+      description: Provides AR lane guidance for complex or unclear road environments.
+      bullets:
+        - Integrated Mapbox Vision SDK on Android
+        - Traffic-light detection and image processing R&D
