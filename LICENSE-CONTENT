@@ -4,10 +4,9 @@ Content License
 Copyright (c) 2026 cornpip
 
 This license applies ONLY to the blog content authored by the site owner —
-i.e. the posts and pages under `_posts/` and `_tabs/` (text, images, and other
-media created by the author). It does NOT apply to the Jekyll theme, layouts,
-stylesheets, scripts, or other software, which are covered by the MIT license
-in the `LICENSE` file (© 2021 Cotes Chung).
+i.e. the posts under `_posts/`, the profile in `_data/about.yml`, and the
+images under `assets/img/` (text, images, and other media created by the
+author). It does NOT apply to the site's source code under `_astro/`.
 
 The blog content is licensed under the
 Creative Commons Attribution-NonCommercial 4.0 International License
