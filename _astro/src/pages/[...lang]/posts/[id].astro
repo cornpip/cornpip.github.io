@@ -50,16 +50,6 @@ const chapters = chaptersOf(headings);
       </nav>
     )}
     <article class="prose"><Content /></article>
-    <section class="comments">
-      <h2>{t.comments}</h2>
-      <!-- Comments live in this repository's GitHub Discussions, one thread per page address. -->
-      <script is:inline src="https://giscus.app/client.js"
-        data-repo="cornpip/cornpip.github.io" data-repo-id="R_kgDOTIRASg"
-        data-category="Announcements" data-category-id="DIC_kwDOTIRASs4DA01v"
-        data-mapping="pathname" data-strict="0" data-reactions-enabled="0" data-emit-metadata="0"
-        data-input-position="bottom" data-theme={new URL('/giscus.css', Astro.site).href}
-        data-lang={lang === 'en' ? 'en' : 'ko'} data-loading="lazy" crossorigin="anonymous" async></script>
-    </section>
   </div>
   {(older || newer) && (
     <nav class="around" aria-label={t.around}>

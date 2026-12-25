@@ -38,6 +38,10 @@ const other = lang === 'en' ? { lang: 'ko', short: 'KO', name: '한국어', href
     <link rel="icon" href="/assets/img/favicons/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/assets/img/favicons/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/assets/img/favicons/apple-touch-icon.png" />
+    <!-- The site is dark unless the visitor chose light. Runs before the first paint, so a saved choice never flashes. -->
+    <script is:inline>
+      try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Schibsted+Grotesk:wght@400;600;800&display=swap" />
@@ -49,11 +53,30 @@ const other = lang === 'en' ? { lang: 'ko', short: 'KO', name: '한국어', href
       <a href={`${base}/about/`}>{t.about}</a>
       <a href="https://github.com/cornpip">GitHub</a>
       <a href={other.href} lang={other.lang} hreflang={other.lang} aria-label={`${other.short}, ${other.name}`} title={other.name}>{other.short}</a>
+      <button class="theme" type="button" data-to-light={t.theme.toLight} data-to-dark={t.theme.toDark} aria-label={t.theme.toLight} title={t.theme.toLight}>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" /><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" /></svg>
+      </button>
     </nav>
+    <script is:inline>
+      // The button shows the mode a click switches to: the sun in dark mode, the moon in light mode. CSS picks one from the attribute on <html>.
+      {
+        const root = document.documentElement, button = document.querySelector('.theme');
+        const label = () => { const text = root.dataset.theme === 'light' ? button.dataset.toDark : button.dataset.toLight; button.title = text; button.setAttribute('aria-label', text); };
+        label();
+        button.addEventListener('click', () => {
+          const light = root.dataset.theme !== 'light';
+          if (light) root.dataset.theme = 'light'; else delete root.dataset.theme;
+          try { if (light) localStorage.setItem('theme', 'light'); else localStorage.removeItem('theme'); } catch {}
+          label();
+        });
+      }
+    </script>
     <slot />
     <footer class="band">
       <p>© cornpip</p>
       <a href="https://github.com/cornpip">GitHub</a>
+      <a class="top" href="#">{t.top} ↑</a>
     </footer>
   </body>
 </html>
