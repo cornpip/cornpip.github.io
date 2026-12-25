@@ -61,11 +61,6 @@ order: 4
   </div>
 </div>
 
-<p>{{ t.lead }}</p>
-{% for paragraph in t.description %}
-<p>{{ paragraph }}</p>
-{% endfor %}
-
 <ul>
   {% for item in t.items %}
   <li><strong>{{ item.label }}:</strong> {{ item.value }}</li>
