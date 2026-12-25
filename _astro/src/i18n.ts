@@ -14,7 +14,8 @@ const ko = {
   chapters: (n: number) => `목차 ${n}개`,
   previous: '이전 글',
   next: '다음 글',
-  comments: '댓글',
+  top: '맨 위로',
+  theme: { toLight: '라이트 모드로 전환', toDark: '다크 모드로 전환' },
   around: '이전 글과 다음 글',
   since: (year: string) => `${year}년부터`,
   art: {
@@ -33,7 +34,8 @@ const en: typeof ko = {
   chapters: (n) => `Contents (${n})`,
   previous: 'Previous post',
   next: 'Next post',
-  comments: 'Comments',
+  top: 'Back to top',
+  theme: { toLight: 'Switch to light mode', toDark: 'Switch to dark mode' },
   around: 'Previous and next posts',
   since: (year) => `Since ${year}`,
   art: {

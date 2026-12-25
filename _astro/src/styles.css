@@ -1,5 +1,7 @@
 :root {
-  color-scheme: light dark;
+  /* Dark is the site's own look; light is a choice the visitor makes with the button in the menu. */
+  color-scheme: dark;
+  &[data-theme="light"] { color-scheme: light; }
   --bg: light-dark(#fff, #04140d);
   --ink: light-dark(#04140d, #eefaf4);
   --sub: light-dark(#43524b, #a9bdb3);
@@ -36,6 +38,12 @@ nav.band {
 }
 nav.band a { text-decoration: none; padding-block: 16px; white-space: nowrap; flex: none; }
 nav.band a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+/* Theme button: like the language link beside it, it shows what a click switches to. Sun while dark, moon while light. */
+nav .theme { flex: none; align-self: center; display: grid; width: 32px; height: 32px; padding: 5px; margin-inline: -5px; border: 0; background: none; color: inherit; cursor: pointer; }
+nav .theme svg { grid-area: 1 / 1; fill: currentColor; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+nav .theme .moon, [data-theme="light"] nav .theme .sun { display: none; }
+[data-theme="light"] nav .theme .moon { display: block; }
+nav .theme:hover svg { transform: rotate(-20deg); }
 nav .logo { font-size: 24px; font-weight: 800; letter-spacing: -.03em; margin-right: auto; }
 
 /* Home */
@@ -112,15 +120,12 @@ nav .logo { font-size: 24px; font-weight: 800; letter-spacing: -.03em; margin-ri
 .reading { padding: 48px var(--gutter) 80px; }
 .toc { display: none; }
 .prose { max-width: 760px; margin-inline: auto; }
-.comments { max-width: 760px; margin: 96px auto 0; border-top: 4px solid var(--ink); padding-top: 20px; }
-.comments h2 { font-size: clamp(36px, 4.4vw, 60px); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; margin-bottom: 28px; }
 .prose > * { margin: 0 0 22px; }
 
 @media (min-width: 1100px) {
   .chapters { display: none; }
   .reading { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 760px) minmax(0, 1fr); column-gap: 48px; }
   .prose { grid-column: 2; width: 100%; }
-  .comments { grid-column: 2; width: 100%; }
   .toc { display: block; position: sticky; top: 32px; align-self: start; max-width: 280px; max-height: calc(100vh - 64px); overflow-y: auto; scrollbar-width: none; }
   .toc ol { list-style: none; margin: 0; padding: 0; }
   .toc a { display: block; padding: 6px 10px; font-size: 15px; line-height: 1.4; color: var(--sub); text-decoration: none; }
@@ -170,6 +175,8 @@ nav .logo { font-size: 24px; font-weight: 800; letter-spacing: -.03em; margin-ri
 .around a:only-child b { font-size: clamp(24px + 8px * var(--fit), 5vw * var(--fit), 72px * var(--fit)); }
 .around a:hover b { text-decoration: underline; text-decoration-thickness: .07em; text-underline-offset: .14em; }
 
+footer .top { margin-left: auto; text-decoration: none; }
+footer .top:hover { color: var(--ink); }
 footer.band { display: flex; gap: 24px; padding-block: 20px; border-top: 1px solid var(--rule); font-size: 15px; color: var(--sub); }
 
 @media (max-width: 760px) {
