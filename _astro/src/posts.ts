@@ -20,7 +20,9 @@ export const titleFit = (title: string) => {
 type Heading = { depth: number; slug: string; text: string };
 
 // Older posts start at ### instead of ##, so chapters are the shallowest level used at least twice.
-export const chaptersOf = (headings: Heading[]) => {
+export const chaptersOf = (all: Heading[]) => {
+  // The footnote list has a heading for screen readers only; it is not a chapter.
+  const headings = all.filter((heading) => heading.slug !== 'footnote-label');
   const top = [1, 2, 3, 4].find((depth) => headings.filter((heading) => heading.depth === depth).length > 1);
   const chapters: (Heading & { sections: Heading[] })[] = [];
   for (const heading of headings) {
