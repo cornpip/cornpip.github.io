@@ -20,7 +20,7 @@ text:
     headline: 기술과 비즈니스를 함께 보는 엔지니어입니다.
     items:
       - label: 잘하는 일
-        value: 라이브러리·패키지 개발, 카메라·하드웨어 연동, 모바일·엣지 AI, 컴퓨터 비전 파이프라인, 원리까지 파고드는 문제 해결
+        value: 라이브러리·패키지 개발, 카메라·하드웨어 연동, 모바일·엣지 AI, 컴퓨터 비전 파이프라인, 원리까지 파고드는 문제 해결, 의존성과 복잡도를 덜어내는 설계
       - label: 일하는 방식
         value: 내 사업처럼 고민하고 논리로 말합니다, 역할에 선을 긋지 않습니다, 데이터와 시각화로 논의합니다, 배운 것을 팀과 나눕니다
     projects_heading: 프로젝트
@@ -33,7 +33,7 @@ text:
     headline: An engineer working across technology and business.
     items:
       - label: What I do well
-        value: Library and package development, camera and hardware integration, mobile and edge AI, computer vision pipelines, problem solving from first principles
+        value: Library and package development, camera and hardware integration, mobile and edge AI, computer vision pipelines, problem solving from first principles, design that strips out dependencies and complexity
       - label: How I work
         value: I think like an owner and speak with reason, I draw no hard lines between roles, I discuss with data and visualization, I share what I learn with the team
     projects_heading: Projects
