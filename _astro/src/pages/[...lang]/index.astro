@@ -34,13 +34,10 @@ const years = Object.entries(Object.groupBy(posts, (post) => year(post.data.date
     ))}
   </div>
 
-  <main class="band" id="posts">
-    <div class="listhead">
-      <h2>{t.count(posts.length)}</h2>
-    </div>
+  <main class="band" id="posts" aria-label={t.posts}>
     {years.map(([name, list]) => (
       <section class="year">
-        <h3>{name}</h3>
+        <h2>{name}</h2>
         <ul>
           {list!.map((post) => (
             <li>

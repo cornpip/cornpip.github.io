@@ -59,7 +59,7 @@ nav .logo { font-size: 24px; font-weight: 800; letter-spacing: -.03em; margin-ri
 .listhead { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: end; justify-content: space-between; margin-bottom: 40px; }
 .listhead h2 { font-size: clamp(40px, 6vw, 88px); letter-spacing: -.03em; }
 .year { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 0 40px; border-top: 4px solid var(--ink); padding-block: 20px 56px; }
-.year h3 { font-size: clamp(56px, 9vw, 144px); line-height: .9; letter-spacing: -.05em; position: sticky; top: 20px; align-self: start; }
+.year h2 { font-size: clamp(56px, 9vw, 144px); line-height: .9; letter-spacing: -.05em; position: sticky; top: 20px; align-self: start; }
 .year ul { list-style: none; margin: 0; padding: 0; }
 .year li a { display: flex; gap: 24px; justify-content: space-between; align-items: baseline; padding: 14px 12px; border-bottom: 1px solid var(--rule); text-decoration: none; }
 .year li b { font-size: clamp(18px, 1.7vw, 24px); line-height: 1.35; letter-spacing: -.02em; }
@@ -175,7 +175,7 @@ footer.band { display: flex; gap: 24px; padding-block: 20px; border-top: 1px sol
   .hero, .split, .year, .who dl { grid-template-columns: minmax(0, 1fr); }
   .around { grid-auto-flow: row; }
   .hero svg { max-height: 380px; }
-  .year h3 { position: static; margin-bottom: 16px; }
+  .year h2 { position: static; margin-bottom: 16px; }
   .year li a { display: block; padding-inline: 0; }
   .year li span { display: block; margin-top: 2px; }
 }
