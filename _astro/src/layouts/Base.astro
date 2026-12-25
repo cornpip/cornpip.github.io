@@ -1,0 +1,59 @@
+---
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+import '../styles.css';
+import { baseOf, langOf, texts } from '../i18n';
+// article: a post. image: its own picture for link previews. missing: the 404 page, which has no address of its own.
+const { title, description, image, article = false, missing = false } = Astro.props;
+const lang = langOf(Astro.url);
+const base = baseOf(lang);
+const t = texts[lang];
+const path = missing ? '/' : Astro.url.pathname.slice(base.length);
+const page = new URL(Astro.url.pathname, Astro.site);
+const preview = new URL(image ?? '/assets/img/avatar.png', Astro.site);
+const other = lang === 'en' ? { lang: 'ko', short: 'KO', name: '한국어', href: path } : { lang: 'en', short: 'EN', name: 'English', href: `/en${path}` };
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {missing ? <meta name="robots" content="noindex" /> : (
+      <>
+        <link rel="canonical" href={page} />
+        <link rel="alternate" hreflang="ko" href={new URL(path, Astro.site)} />
+        <link rel="alternate" hreflang="en" href={new URL(`/en${path}`, Astro.site)} />
+        <link rel="alternate" hreflang="x-default" href={new URL(path, Astro.site)} />
+        <meta property="og:url" content={page} />
+      </>
+    )}
+    <meta property="og:site_name" content="cornpip" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'ko_KR'} />
+    <meta property="og:title" content={title.replace(/ \| cornpip$/, '')} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:image" content={preview} />
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <link rel="icon" href="/assets/img/favicons/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/assets/img/favicons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/img/favicons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Schibsted+Grotesk:wght@400;600;800&display=swap" />
+  </head>
+  <body>
+    <nav class="band">
+      <a class="logo" href={`${base}/`}>cornpip</a>
+      <a href={`${base}/#posts`}>{t.posts}</a>
+      <a href={`${base}/about/`}>{t.about}</a>
+      <a href="https://github.com/cornpip">GitHub</a>
+      <a href={other.href} lang={other.lang} hreflang={other.lang} aria-label={`${other.short}, ${other.name}`} title={other.name}>{other.short}</a>
+    </nav>
+    <slot />
+    <footer class="band">
+      <p>© cornpip</p>
+      <a href="https://github.com/cornpip">GitHub</a>
+    </footer>
+  </body>
+</html>

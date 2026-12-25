@@ -1,0 +1,43 @@
+---
+// Drawings for the featured posts, chosen in src/featured.ts.
+import { langOf, texts } from '../i18n';
+import FaceScene from './FaceScene.astro';
+const { kind } = Astro.props;
+const label = texts[langOf(Astro.url)].art[kind as keyof typeof texts.ko.art];
+const lines = [[20, 90], [40, 120], [40, 70], [60, 100], [20, 50]];
+const bars = [26, 18, 12, 8, 5];
+let x = 0;
+const pairs = bars.flatMap((w) => [0, 1, 2].map(() => { const at = x; x += w * 2; return { at, w }; }));
+---
+{kind === 'layers' && (
+  <svg viewBox="0 0 460 500" role="img" aria-label={label}>
+    <g stroke="#04140d" stroke-width="3" stroke-linejoin="round">
+      <g transform="matrix(.866 .5 -.866 .5 230 250)">
+        <rect width="230" height="230" fill="#04140d" transform="translate(12 12)" />
+        <rect width="230" height="230" fill="#04140d" stroke="#fff" />
+        {[0, 1, 2, 3].map((i) => [0, 1, 2, 3].map((j) => <rect x={22 + i * 50} y={22 + j * 50} width="36" height="36" fill={(i * 3 + j) % 5 ? '#00a86b' : '#ffd6e0'} />))}
+      </g>
+      <path d="M230 250v112" stroke-width="8" stroke="#fff" />
+      <g transform="matrix(.866 .5 -.866 .5 230 135)">
+        <rect width="230" height="230" fill="#04140d" transform="translate(12 12)" />
+        <rect width="230" height="230" fill="#ffd6e0" />
+        <circle cx="115" cy="115" r="42" fill="#04140d" />
+      </g>
+      <path d="M230 135v112" stroke-width="8" stroke="#fff" />
+      <g transform="matrix(.866 .5 -.866 .5 230 20)">
+        <rect width="230" height="230" fill="#04140d" transform="translate(12 12)" />
+        <rect width="230" height="230" fill="#fff" />
+        {lines.map(([a, w], i) => <path d={`M${a} ${35 + i * 38}h${w}`} stroke-width="12" stroke={i === 2 ? '#00a86b' : '#04140d'} />)}
+      </g>
+    </g>
+    <g class="tag">
+      <text x="22" y="92">Dart</text><text x="22" y="207" transform="translate(-14 0)">C ABI</text><text x="22" y="322">C++</text>
+    </g>
+  </svg>
+)}
+{kind === 'face' && <FaceScene label={label} />}
+{kind === 'resolution' && (
+  <svg viewBox="0 0 420 240" role="img" aria-label={label}>
+    {pairs.map(({ at, w }) => <rect x={at} y="0" width={w} height="240" fill="currentColor" />)}
+  </svg>
+)}

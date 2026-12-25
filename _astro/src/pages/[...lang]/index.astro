@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import Art from '../../components/Art.astro';
+import { featured } from '../../featured';
+import { allPosts, day, year } from '../../posts';
+import { baseOf, langOf, langPaths, texts } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+
+const lang = langOf(Astro.url);
+const base = baseOf(lang);
+const t = texts[lang];
+const posts = await allPosts(lang);
+const [main, ...rest] = featured.map((item) => {
+  const post = posts.find((post) => post.id === item.id);
+  if (!post) throw new Error(`src/featured.ts: ${item.id}번 글이 없습니다`);
+  return { ...item, title: post.data.title };
+});
+const years = Object.entries(Object.groupBy(posts, (post) => year(post.data.date))).reverse();
+---
+<Base title="cornpip" description={t.description}>
+  <header class:list={['band green hero', { plain: !main.art }]}>
+    <div>
+      <h1><a href={`${base}/posts/${main.id}/`}>{main.title}</a></h1>
+      {main.lead && <p class="lead">{main.lead[lang]}</p>}
+      <a class="button" href={`${base}/posts/${main.id}/`}>{t.read}</a>
+    </div>
+    {main.art && <Art kind={main.art} />}
+  </header>
+
+  <div class="split">
+    {rest.map((item, i) => (
+      <a class={['pink', 'black'][i]} href={`${base}/posts/${item.id}/`}><h2>{item.title}</h2>{item.art && <Art kind={item.art} />}</a>
+    ))}
+  </div>
+
+  <main class="band" id="posts">
+    <div class="listhead">
+      <h2>{t.count(posts.length)}</h2>
+    </div>
+    {years.map(([name, list]) => (
+      <section class="year">
+        <h3>{name}</h3>
+        <ul>
+          {list!.map((post) => (
+            <li>
+              <a href={`${base}/posts/${post.id}/`}>
+                <b>{post.data.title}</b>
+                <span>{day(lang, post.data.date)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </main>
+</Base>

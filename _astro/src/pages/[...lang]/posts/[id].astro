@@ -1,0 +1,103 @@
+---
+import 'katex/dist/katex.min.css';
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Title from '../../../components/Title.astro';
+import { allPosts, chaptersOf, fullDate, summaryOf, titleFit } from '../../../posts';
+import { baseOf, langOf, texts, type Lang } from '../../../i18n';
+
+export async function getStaticPaths() {
+  const pathsIn = async (lang: Lang) => {
+    const posts = await allPosts(lang);
+    return posts.map((post, i) => ({
+      params: { lang: lang === 'en' ? 'en' : undefined, id: post.id },
+      props: { post, older: posts[i + 1], newer: posts[i - 1] },
+    }));
+  };
+  return [...(await pathsIn('ko')), ...(await pathsIn('en'))];
+}
+
+const { post, older, newer } = Astro.props;
+const lang = langOf(Astro.url);
+const t = texts[lang];
+const { Content, headings } = await render(post);
+const chapters = chaptersOf(headings);
+---
+<Base title={`${post.data.title} | cornpip`} description={summaryOf(post)} image={post.data.image?.path} article>
+  <header class="band green posthead">
+    <h1 style={`--fit:${titleFit(post.data.title)}`}><Title text={post.data.title} /></h1>
+    <p>{fullDate(lang, post.data.date)}</p>
+    {chapters.length > 0 && (
+      <details class="chapters">
+        <summary>{t.chapters(chapters.length)}</summary>
+        <ol>{chapters.map((chapter) => <li><a href={`#${chapter.slug}`}>{chapter.text}</a></li>)}</ol>
+      </details>
+    )}
+  </header>
+  <div class="reading">
+    {chapters.length > 0 && (
+      <nav class="toc" aria-label={t.toc}>
+        <ol>
+          {chapters.map((chapter) => (
+            <li>
+              <a href={`#${chapter.slug}`}>{chapter.text}</a>
+              {chapter.sections.length > 0 && (
+                <ol>{chapter.sections.map((section) => <li><a href={`#${section.slug}`}>{section.text}</a></li>)}</ol>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    <article class="prose"><Content /></article>
+  </div>
+  {(older || newer) && (
+    <nav class="around" aria-label={t.around}>
+      {older && (
+        <a class="pink" rel="prev" href={`${baseOf(lang)}/posts/${older.id}/`}>
+          <span>{t.previous}</span>
+          <b style={`--fit:${titleFit(older.data.title)}`}><Title text={older.data.title} /></b>
+        </a>
+      )}
+      {newer && (
+        <a class="green newer" rel="next" href={`${baseOf(lang)}/posts/${newer.id}/`}>
+          <span>{t.next}</span>
+          <b style={`--fit:${titleFit(newer.data.title)}`}><Title text={newer.data.title} /></b>
+        </a>
+      )}
+    </nav>
+  )}
+</Base>
+
+<script>
+  // Phone: close the list before the browser jumps, so the target does not shift.
+  const list = document.querySelector<HTMLDetailsElement>('.chapters');
+  list?.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('a')) list.open = false;
+  });
+
+  // Desktop: mark the section being read.
+  const toc = document.querySelector<HTMLElement>('.toc');
+  if (toc) {
+    const entries = [...toc.querySelectorAll('a')].flatMap((link) => {
+      const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      return heading ? [{ link, heading }] : [];
+    });
+    let current: HTMLElement | undefined;
+    const update = () => {
+      const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+      const next = (atEnd ? entries.at(-1) : entries.findLast(({ heading }) => heading.getBoundingClientRect().top < 140))?.link;
+      if (next === current) return;
+      current = next;
+      toc.querySelectorAll('.open').forEach((item) => item.classList.remove('open'));
+      entries.forEach(({ link }) => link.removeAttribute('aria-current'));
+      next?.setAttribute('aria-current', 'true');
+      if (!next) return;
+      next.closest('.toc > ol > li')?.classList.add('open');
+      toc.scrollTop += next.getBoundingClientRect().top - toc.getBoundingClientRect().top - toc.clientHeight / 3;
+    };
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+</script>

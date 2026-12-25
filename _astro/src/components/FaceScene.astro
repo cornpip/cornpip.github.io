@@ -1,0 +1,43 @@
+---
+const { label } = Astro.props;
+---
+<canvas class="face" role="img" aria-label={label}></canvas>
+
+<script>
+  import { drawFace } from '../face-scene';
+
+  const canvas = document.querySelector<HTMLCanvasElement>('canvas.face')!;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const mouse = matchMedia('(hover: hover)');
+  const clamp = (n: number) => Math.min(1, Math.max(-1, n));
+  let yaw = -0.12, pitch = 0.05, toYaw = yaw, toPitch = pitch, frame = 0, visible = false;
+
+  // Runs only until the head reaches its target, then stops.
+  const step = () => {
+    frame = 0;
+    yaw += (toYaw - yaw) * 0.12;
+    pitch += (toPitch - pitch) * 0.12;
+    drawFace(canvas, yaw, pitch);
+    if (Math.abs(toYaw - yaw) + Math.abs(toPitch - pitch) > 0.002) wake();
+  };
+  const wake = () => { if (visible && !frame) frame = requestAnimationFrame(step); };
+
+  new ResizeObserver(() => drawFace(canvas, yaw, pitch)).observe(canvas);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; wake(); }).observe(canvas);
+
+  addEventListener('pointermove', (event) => {
+    if (still.matches || event.pointerType !== 'mouse') return;
+    const box = canvas.getBoundingClientRect();
+    toYaw = 0.55 * clamp((event.clientX - box.left - box.width * 0.7) / (innerWidth * 0.5));
+    toPitch = 0.35 * clamp((event.clientY - box.top - box.height / 2) / (innerHeight * 0.6));
+    wake();
+  }, { passive: true });
+
+  // Without a mouse the head turns as the page scrolls past.
+  addEventListener('scroll', () => {
+    if (still.matches || mouse.matches || !visible) return;
+    const box = canvas.getBoundingClientRect();
+    toYaw = 0.5 * clamp((box.top + box.height / 2) / innerHeight * 2 - 1);
+    wake();
+  }, { passive: true });
+</script>

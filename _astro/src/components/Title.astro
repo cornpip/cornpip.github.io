@@ -1,0 +1,5 @@
+---
+// Lets long names such as mediapipe_face_mesh wrap after an underscore.
+const parts = Astro.props.text.split(/(?<=_)(?=[^_])/);
+---
+{parts.map((part: string, i: number) => <Fragment>{i > 0 && <wbr />}{part}</Fragment>)}
