@@ -1,0 +1,78 @@
+---
+// Content comes from the blog's _data/about.yml.
+import { parse } from 'yaml';
+import source from '../../../../_data/about.yml?raw';
+import Base from '../../layouts/Base.astro';
+import { langOf, langPaths, texts } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+
+type Details = { title: string; description: string; bullets: string[] };
+type Project = {
+  year: number; period?: string; team?: string; link?: string; link_label?: string; media?: string[];
+  'ko-KR': Details; en: Details;
+};
+const about = parse(source);
+const lang = langOf(Astro.url);
+const t = texts[lang];
+const key = lang === 'en' ? 'en' : 'ko-KR';
+const text = about.text[key];
+const years = Object.entries(Object.groupBy(about.projects as Project[], (project) => project.year)).reverse();
+// The data file keeps the title and fields on one line: "Software Engineer | Flutter, …".
+const [role, fields] = String(text.role).split(' | ');
+---
+<Base title={`${text.name} | cornpip`} description={text.headline}>
+  <header class="band green about">
+    <h1>{text.name}</h1>
+    <p class="role">{role}</p>
+    {fields && <p class="fields">{fields}</p>}
+  </header>
+
+  <main>
+    <section class="band who">
+      <h2>{text.headline}</h2>
+      <dl>
+        {text.items.map((item: { label: string; value: string }) => (
+          <div>
+            <dt>{item.label}</dt>
+            <dd><ul>{item.value.split(', ').map((entry) => <li>{entry}</li>)}</ul></dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="band">
+      <div class="listhead"><h2>{text.projects_heading}</h2></div>
+      {years.map(([year, projects]) => (
+        <section class="year">
+          <h3>{year}</h3>
+          <div class="works">
+            {projects!.map((project) => {
+              const { title, description, bullets } = project[key];
+              const facts = [project.team, project.period?.replace(/^(\d+) -$/, (_, year) => t.since(year))].filter(Boolean).join(', ');
+              return (
+                <article>
+                  <h4>{title}</h4>
+                  <p class="meta">{facts} {project.link && <a href={project.link}>{project.link_label}</a>}</p>
+                  <p>{description}</p>
+                  <ul>{bullets.map((bullet) => <li>{bullet}</li>)}</ul>
+                  <div class="shots">
+                    {project.media?.map((file, i) => (
+                      <a href={about.media_base + file}><img src={about.media_base + file} alt={`${title} ${text.image_alt} ${i + 1}`} loading="lazy" /></a>
+                    ))}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </section>
+  </main>
+
+  <section class="band green contact">
+    <h2>{text.contact_heading}</h2>
+    <p>{text.contact}</p>
+    <div>{about.links.map((link: { url: string; label: string }) => <a href={link.url}>{link.label}</a>)}</div>
+  </section>
+</Base>

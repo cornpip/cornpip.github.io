@@ -18,15 +18,11 @@ text:
     name: 최선효
     role: Software Engineer | Flutter, Computer Vision, On-device AI
     headline: 기술과 비즈니스를 함께 보는 엔지니어입니다.
-    lead: 사람들에게 분명한 가치를 전하는 것을 만들 때 가장 큰 동기를 얻습니다.
-    description:
-      - 현재 헬스케어 도메인에서 컴퓨터 비전 기반 Flutter 애플리케이션을 만들고 있으며, 스택이 바뀌어도 통하는 제품 노하우를 쌓고 있습니다.
-      - AI 에이전트를 적극적으로 활용하고 있고, 생산성이 커질수록 드러나는 병목을 어떻게 풀지 탐구하고 있습니다.
     items:
-      - label: 강점
-        value: Flutter, 광학 기기 연동, 이미지 처리, AI 파이프라인 설계, 프레임워크 내부 구조 분석
+      - label: 잘하는 일
+        value: 라이브러리·패키지 개발, 카메라·하드웨어 연동, 모바일·엣지 AI, 컴퓨터 비전 파이프라인, 원리까지 파고드는 문제 해결
       - label: 일하는 방식
-        value: 오너십, 문화 기여, 데이터와 시각화에 기반한 논의, 반복 작업의 모듈화, 소스 코드 파고들기
+        value: 내 사업처럼 고민하고 논리로 말합니다, 역할에 선을 긋지 않습니다, 데이터와 시각화로 논의합니다, 배운 것을 팀과 나눕니다
     projects_heading: 프로젝트
     contact_heading: 연락처
     contact: 제 작업이 궁금하거나 재미있는 협업·대화를 원하신다면 아래 채널로 편하게 연락 주세요.
@@ -35,15 +31,11 @@ text:
     name: Seonhyo Choi
     role: Software Engineer | Flutter, Computer Vision, On-device AI
     headline: An engineer working across technology and business.
-    lead: I am most motivated when building things that deliver clear value to people.
-    description:
-      - Currently building Flutter applications powered by computer vision in the healthcare domain, with product know-how that transfers across stacks.
-      - Actively working with AI agents, and exploring how to clear the bottlenecks that surface as productivity scales.
     items:
-      - label: Strengths
-        value: Flutter, optical device integration, image processing, AI pipeline design, framework internals
-      - label: Work Style
-        value: Ownership, culture contribution, data- and visualization-based discussion, modularizing repetitive work, digging into source code
+      - label: What I do well
+        value: Library and package development, camera and hardware integration, mobile and edge AI, computer vision pipelines, problem solving from first principles
+      - label: How I work
+        value: I think like an owner and speak with reason, I draw no hard lines between roles, I discuss with data and visualization, I share what I learn with the team
     projects_heading: Projects
     contact_heading: Contact
     contact: Curious about my work, or looking for a fun collaboration or conversation? Feel free to reach out through any of the channels below.
