@@ -22,6 +22,8 @@ const lang = langOf(Astro.url);
 const t = texts[lang];
 const { Content, headings } = await render(post);
 const chapters = chaptersOf(headings);
+// The two titles sit side by side, so both take the size that fits the longer one.
+const aroundFit = Math.min(...[older, newer].filter(Boolean).map((near) => Number(titleFit(near.data.title))));
 ---
 <Base title={`${post.data.title} | cornpip`} description={summaryOf(post)} image={post.data.image?.path} article>
   <header class="band green posthead">
@@ -56,13 +58,13 @@ const chapters = chaptersOf(headings);
       {older && (
         <a class="pink" rel="prev" href={`${baseOf(lang)}/posts/${older.id}/`}>
           <span>{t.previous}</span>
-          <b style={`--fit:${titleFit(older.data.title)}`}><Title text={older.data.title} /></b>
+          <b style={`--fit:${aroundFit}`}><Title text={older.data.title} /></b>
         </a>
       )}
       {newer && (
         <a class="green newer" rel="next" href={`${baseOf(lang)}/posts/${newer.id}/`}>
           <span>{t.next}</span>
-          <b style={`--fit:${titleFit(newer.data.title)}`}><Title text={newer.data.title} /></b>
+          <b style={`--fit:${aroundFit}`}><Title text={newer.data.title} /></b>
         </a>
       )}
     </nav>
